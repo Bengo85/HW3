@@ -13,11 +13,11 @@ public class GameObjects {
 	// given type, in the same order. If there are no such objects, the new list is empty.
 	public static <T extends GameObject> List<T> findAll(List<? extends GameObject> objects, Class<T> type) {
 		// TODO (Question 13): implement
-		ArrayList<type> result = new ArrayList<>();
+		ArrayList<T> result = new ArrayList<>();
 
 		for (int i = 0; i < objects.size(); i++) {
 			if (type.isInstance(objects.get(i))) {
-				result.add(objects.get(i));
+				result.add(type.cast(objects.get(i)));
 			}
 		}
 
