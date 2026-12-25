@@ -15,6 +15,7 @@ public class Polynomial {
 	public Polynomial() {
 		// TODO (Question 1): implement
 		this.coeffs = new double[1];
+		this.coeffs[0] = 0;
 		this.size = 1;
 	}
 
@@ -89,8 +90,6 @@ public class Polynomial {
 			this.coeffs = newCoeffs;
 			this.size = n+1;
 		}
-
-
 	}
 
 	/*
