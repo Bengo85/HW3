@@ -100,7 +100,20 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
-		return null;
+		int deg1 = this.getDegree();
+		int deg2 = polynomial.getDegree();
+
+		int newDeg = Math.max(deg1, deg2);
+		Polynomial result = new Polynomial();
+
+		// Working backwards to cause only one resize:
+		int i = newDeg;
+		while (i >= 0) {
+			result.setCoefficient(i, this.getCoefficient(i) + polynomial.getCoefficient(i));
+			i--;
+		}
+
+		return result;
 	}
 
 	/*
@@ -110,7 +123,12 @@ public class Polynomial {
 	 */
 	public Polynomial multiply(double a) {
 		// TODO (Question 3): implement
-		return null;
+		Polynomial result = new Polynomial(this.coeffs);
+		for (int i = 0; i < size; i++) {
+			result.setCoefficient(i, a * this.coeffs[i]);
+		}
+
+		return result;
 	}
 
 	/*
