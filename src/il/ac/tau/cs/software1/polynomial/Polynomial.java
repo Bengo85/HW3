@@ -170,6 +170,7 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
-		return false;
+		Polynomial derivative = this.getFirstDerivation();
+		return (derivative.computePolynomial(x) == 0) && (derivative.getFirstDerivation().computePolynomial(x) != 0);
 	}
 }
