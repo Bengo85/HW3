@@ -48,7 +48,7 @@ public class Polynomial {
 			deg--;
 		}
 
-		return deg;
+		return Math.max(0, deg);
 	}
 
 	/*
@@ -154,7 +154,7 @@ public class Polynomial {
 		// TODO (Question 5): implement
 		int degree = this.getDegree();
 		Polynomial derivative = new Polynomial(this.coeffs);
-		for (int i = 1; i < degree; i++) {
+		for (int i = 0; i < degree; i++) {
 			derivative.setCoefficient(i, (i+1) * this.coeffs[i+1]);
 		}
 		derivative.setCoefficient(degree, 0);
