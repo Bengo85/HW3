@@ -70,6 +70,27 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
+		if (n < this.size) {
+			this.coeffs[n] = c;
+		}
+		else {
+			double[] newCoeffs = new double[n+1];
+			int i = 0;
+			while (i < this.size) {
+				newCoeffs[i] = this.coeffs[i];
+				i++;
+			}
+			while (this.size <= i && i < n) {
+				newCoeffs[i] = 0;
+				i++;
+			}
+			newCoeffs[n] = c;
+
+			this.coeffs = newCoeffs;
+			this.size = n+1;
+		}
+
+
 	}
 
 	/*
