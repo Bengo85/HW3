@@ -1,5 +1,8 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +37,7 @@ public class CollectionsExercise {
 				Map<String, Integer> counts = stringKeyCounts.computeIfAbsent(key, k -> new HashMap<>());
 				for (String str : values) {
 					int newCount = counts.getOrDefault(str, 0) + 1;
-					counts.put(s, newCount);
+					counts.put(str, newCount);
 					if (newCount > result.get(key)) {
 						result.put(key, newCount);
 					}
@@ -51,7 +54,16 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> copy = new ArrayList<>(lst);
+		Comparator<Integer> comparator = new Comparator<Integer>() {
+			@Override
+			public int compare(Integer a, Integer b) {
+				if ((a % p) == (b % p)) return 0;
+				else return Double.compare(Math.cos(a%p), Math.cos(b%p));
+			}
+		};
+
+		Collections.sort(copy, comparator);
+		return copy;
 	}
 }
